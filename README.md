@@ -2,7 +2,7 @@
 
 Rebuild of the WordPress landing page at `bathroom.suchanrenovations.com`, written as plain HTML, CSS and JavaScript so it can be hosted in a GoHighLevel AI Studio project and edited through this repository by people or AI tools.
 
-**Status (2026-12-11): staged in this repository only.** It is not connected to AI Studio yet and it is not live. The WordPress page is still the production page.
+**Status (2026-12-11): staged, not live.** The site files were pushed to the AI Studio-synced repository `Brokerflo/gitbridge-hub` (commit `fc616e8`). The AI Studio preview has not been checked yet and nothing is published. The WordPress page is still the production page.
 
 This is the *standard* landing page. The standalone estimator at `bathroom1.suchanrenovations.com` is a separate project and is not in this repository.
 
@@ -78,15 +78,20 @@ AI Studio projects hold text files, so images are loaded by absolute URL from th
 2. Put each new URL in `docs/image-map.json`.
 3. Run `python3 tools/swap_image_urls.py`, check the output, then run it again with `--write`.
 
-## Connecting to AI Studio and publishing
+## How this reaches AI Studio
 
-Not done yet. On the last project connected this way, AI Studio linked its project to a GitHub repository under the Brokerflo account, synced both ways, and still needed a manual **Publish** in AI Studio before the public site changed. Treat that as the expected behaviour, and confirm it on this project with one small visible edit before relying on it.
+AI Studio cannot attach to an existing repository; it creates its own. The Suchan project ("GitBridge Hub") syncs both ways with **`Brokerflo/gitbridge-hub`**, branch `main`.
 
-Expected update path once connected: edit a file here → commit to the synced branch → AI Studio pulls the change → Publish in AI Studio.
+- That project is a TanStack Start app whose routes serve everything in its `public/` folder byte-for-byte (`src/lib/static-site.server.ts`). The site in this repository lives there as `public/index.html`, `public/thank-you/`, `public/privacy-policy/` and `public/assets/`.
+- This repository is the master copy and holds the docs and tools. To ship a change: edit here, copy the changed site files into `public/` in `gitbridge-hub`, commit and push to `main`. AI Studio pulls new commits on its own (or use **Pull now** on its Git screen).
+- Never force-push or rewrite history in `gitbridge-hub`; AI Studio loses its project history if you do.
+- Do not put README, docs or tools inside `public/`. Everything in that folder is publicly served.
+- `/thank-you/` answers with a redirect to `/thank-you` there. The tracking code treats both as the thank-you page.
+- Whether publishing is a separate step from syncing has not been confirmed on this project yet. On an earlier project, syncing updated the editor and **Publish** updated the public link.
 
 ## Cutover checklist
 
-1. Repository connected to an AI Studio project in the Suchan sub-account; preview URL loads all three pages.
+1. AI Studio preview loads all three pages from `gitbridge-hub` (forms, menu, FAQ, gallery, video).
 2. Images re-hosted and URLs swapped (see above).
 3. GHL form redirect set to the final `/thank-you/` URL.
 4. Test submission from the top form and the bottom form, on desktop and mobile: contact and answers in Conversations, one acknowledgment, redirect to thank-you.
