@@ -2,7 +2,7 @@
 
 An exact static mirror of the WordPress landing page at `bathroom.suchanrenovations.com`, hosted in a GoHighLevel AI Studio project and edited through GitHub.
 
-**Status (2026-12-11): staged, not live.** The mirror is in the AI Studio-synced repository `Brokerflo/gitbridge-hub` (commit `f5c35ae`). The quote form is not connected to the CRM yet, nothing is published, and WordPress is still the production page.
+**Status (2026-12-11): staged, not live.** The mirror is in the AI Studio-synced repository `Brokerflo/gitbridge-hub`. AI Studio has connected the quote form to the CRM (project `1797012737764643459`), but no real test lead has been sent and the follow-up workflow has no trigger for it yet. Nothing is published and WordPress is still the production page.
 
 This is the *standard* landing page. The estimator at `bathroom1.suchanrenovations.com` is a separate AI Studio project.
 
@@ -40,7 +40,9 @@ Images and fonts are not in the project (AI Studio stores text only). They load 
 `suchan-form.js` posts an `external_form_submission` event to `https://backend.leadconnectorhq.com/external-tracking/events`, the same call AI Studio's own connected forms make (copied from the working estimator project in this sub-account).
 
 - Fields sent: first name, last name, full name, email, phone, message, plus page URL (so UTM and click IDs come along) and which form was used (top or bottom).
-- `suchan-form-config.js` needs `trackingId` and `projectId` from AI Studio's "Connect to CRM" step. **Until both are set the form shows "This form is not connected to the CRM yet" and sends nothing.**
+- It also writes to contact custom fields by ID, the same ones the estimator uses: Project Description (the message), Submission ID, Submitted At and the five UTM fields. The IDs are in `suchan-form-config.js`.
+- The form has no consent checkbox, same as on WordPress, so it never sets Marketing Opt-In. Leads from it do not qualify for the nurture sequence unless that changes.
+- `trackingId` and `projectId` in `suchan-form-config.js` were set by AI Studio's "Connect to CRM" step. If either is empty the form shows "This form is not connected to the CRM yet" and sends nothing.
 - A submission arrives in GHL as an AI Studio form submission, not as the native "Contact Us" form. The acknowledgment workflow therefore needs an **AI Studio Form Submitted** trigger for this project.
 - Tested so far only against a mocked endpoint. No real lead has been sent.
 

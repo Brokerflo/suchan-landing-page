@@ -80,15 +80,28 @@
       phone: form.elements["your-phone"].value.trim(),
       message: form.elements["your-project"].value.trim()
     };
+    var labels = {
+      first_name: "First name", last_name: "Last name", full_name: "Full Name",
+      email: "Email Address", phone: "Phone Number", message: "Tell us about your project"
+    };
+    /* Contact custom fields, written by field ID exactly as the estimator does. */
+    var F = C.customFields || {};
+    function custom(key, value, label) { if (F[key] && value) { data[F[key]] = value; labels[F[key]] = label; } }
+    var qs = new URLSearchParams(location.search);
+    custom("projectDescription", data.message, "Project Description");
+    custom("submissionId", uuid(), "Submission ID");
+    custom("submittedAt", new Date().toISOString(), "Submitted At (ISO)");
+    custom("utmSource", qs.get("utm_source"), "UTM Source");
+    custom("utmMedium", qs.get("utm_medium"), "UTM Medium");
+    custom("utmCampaign", qs.get("utm_campaign"), "UTM Campaign");
+    custom("utmTerm", qs.get("utm_term"), "UTM Term");
+    custom("utmContent", qs.get("utm_content"), "UTM Content");
     return {
       type: "external_form_submission",
       timestamp: Date.now(),
       formId: C.formId,
       formData: data,
-      formLabels: {
-        first_name: "First name", last_name: "Last name", full_name: "Full Name",
-        email: "Email Address", phone: "Phone Number", message: "Tell us about your project"
-      },
+      formLabels: labels,
       url: location.href,
       title: document.title,
       path: location.pathname,
