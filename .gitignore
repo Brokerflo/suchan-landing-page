@@ -2,3 +2,6 @@
 node_modules/
 .env
 *.log
+build/cache/
+build/report.json
+__pycache__/
